@@ -1,0 +1,19 @@
+{
+  "id": "tnet-mynetworth",
+  "name": "TNet MyNetWorth",
+  "version": "1.0.0",
+  "description": "Your net worth, spending and income in one place, with ALO and AI",
+  "repo": "transformaiton-ai/tnet-mynetworth",
+  "help": "https://www.transformaiton.net/tools/tnet-mynetworth",
+  "app": "app",
+  "electron": "45.6.0",
+  "iconWin": "build/icon.ico",
+  "iconPng": "build/icon.png",
+  "afterInstall": [
+    "TNet MyNetWorth is open. It shows their net worth (everything they own minus what they owe), what they spent and earned, and ALO, a robot who cheers when money comes in.",
+    "To start, they add their accounts (banks, cards, house, car, gold...) or drop a bank CSV, statement PDF or screenshot onto the window. It skips transactions it already has and sorts each one into a category.",
+    "They can snap a receipt, or type in the Ask ALO chat things like \"I bought a tennis ball for $5.50 on my card ending 9902\" or \"How much did I spend on food last month?\".",
+    "The AI uses their own Claude Code sign-in (or an Anthropic API key in Settings). Their data stays on their computer.",
+    "Help: https://www.transformaiton.net/tools/tnet-mynetworth"
+  ]
+}

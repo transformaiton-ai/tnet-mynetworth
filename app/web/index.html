@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; media-src 'self' data: blob:">
+<title>TNet MyNetWorth</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tnet-footer.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="titlebar">
+    <div class="brand"><img src="assets/icon.png" alt=""><span>TNet MyNetWorth</span><small>with ALO</small></div>
+    <div class="tb-actions">
+      <button class="wbtn" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="ico" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="wbtn" id="btnPrivacy" title="Hide amounts" aria-label="Hide amounts"></button>
+      <button class="ask-btn" id="btnAsk" title="Chat with ALO ( / )"><span data-ico="chat"></span>Ask ALO</button>
+      <div class="win-btns">
+        <button class="wbtn" id="wMin" title="Minimize" aria-label="Minimize"><svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button class="wbtn" id="wMax" title="Maximize" aria-label="Maximize"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button class="wbtn close" id="wClose" title="Close" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="side">
+      <button class="nav-btn" data-view="dashboard"><span data-ico="home"></span><b>Dashboard</b></button>
+      <button class="nav-btn" data-view="accounts"><span data-ico="wallet"></span><b>Accounts</b><i id="navAccCount"></i></button>
+      <button class="nav-btn" data-view="transactions"><span data-ico="list"></span><b>Transactions</b><i id="navTxCount"></i></button>
+      <button class="nav-btn" data-view="reports"><span data-ico="chart"></span><b>Reports</b></button>
+      <button class="nav-btn" data-view="import"><span data-ico="upload"></span><b>Import</b></button>
+      <button class="nav-btn" data-view="settings"><span data-ico="gear"></span><b>Settings</b></button>
+      <div class="side-foot">
+        <div class="alo-dock" id="aloDock" hidden><div class="alo-slot" id="aloDockSlot"></div></div>
+        <div class="side-tip"><b>Quick keys</b><span><kbd>E</kbd> expense · <kbd>I</kbd> income</span><span><kbd>/</kbd> ask ALO · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</span></div>
+        <div class="ai-line">ALO's brain <span id="aiBadge" class="ai-badge off">…</span></div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <!-- inside Claude only: offers "Install app" (claude-host.js) -->
+      <div class="install-bar" id="installBar" hidden><img src="assets/icon.png" alt=""><span id="installText"></span><button class="btn primary small" id="installBtn" type="button"></button><button class="icon-btn" id="installX" type="button" title="Not now" aria-label="Not now"><svg class="ico" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+      <div id="view"></div>
+    </main>
+
+    <aside id="chat" hidden>
+      <div class="chat-head">
+        <div class="chat-alo" id="chatAlo"></div>
+        <div class="chat-title"><b>ALO</b><small>Your money robot. Ask anything, or tell me what you bought.</small></div>
+        <button class="icon-btn" id="chatClose" title="Close (Esc)" aria-label="Close chat"><span data-ico="x"></span></button>
+      </div>
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <form class="chat-form" id="chatForm" autocomplete="off">
+        <div class="chat-pending" id="chatPending" hidden></div>
+        <div class="chat-row">
+          <button type="button" class="icon-btn" id="chatAttach" title="Attach a receipt, statement or screenshot"><span data-ico="clip"></span></button>
+          <textarea id="chatInput" rows="1" placeholder="Tell ALO what you spent, or ask anything…"></textarea>
+          <button type="submit" class="send-btn" id="chatSend" title="Send"><span data-ico="send"></span></button>
+        </div>
+      </form>
+    </aside>
+  </div>
+    <!-- the TNet footer, the same in every TNet tool (tnet-footer.css, tnet-footer.js) -->
+    <footer class="tnet">
+      <div class="tnet-side">
+        <a class="tnet-pill tnet-brand" href="https://www.transformaiton.net" target="_blank" rel="noopener" title="Transformaiton.net"><img src="assets/tnet-logo.png" alt="">by Transformaiton</a>
+        <a class="tnet-pill" href="https://www.transformaiton.net/tools" target="_blank" rel="noopener" title="More free AI tools from Transformaiton.net">More free tools</a>
+      </div>
+      <a class="tnet-pill tnet-ad" href="https://advertiserobot.com" target="_blank" rel="noopener" title="AdvertiseRobot.com: an AI marketing team for your business">Try our AI Marketing Team <span class="arr" aria-hidden="true">→</span></a>
+      <div class="tnet-side end">
+        <button class="tnet-pill tnet-update" id="tnetUpdate" type="button" hidden>UPDATE TO LATEST</button>
+        <a class="tnet-pill" href="https://www.transformaiton.net/tools/tnet-mynetworth" target="_blank" rel="noopener" title="How TNet MyNetWorth works">Help</a>
+      </div>
+    </footer>
+</div>
+
+<!-- ALO: the image plus a live face, his wallet, and a layer for flying money -->
+<div class="alo" id="alo" data-face="happy">
+  <div class="alo-shadow"></div>
+  <div class="alo-anim">
+    <div class="alo-body">
+      <img src="assets/alo.png" alt="ALO" draggable="false">
+      <svg class="alo-face" viewBox="0 0 493 629" aria-hidden="true">
+        <defs>
+          <radialGradient id="aloEye" cx="50%" cy="36%" r="72%">
+            <stop offset="0" stop-color="#f4feff"/>
+            <stop offset=".38" stop-color="#9ff7ff"/>
+            <stop offset="1" stop-color="#2cd4f6"/>
+          </radialGradient>
+          <radialGradient id="aloHalo">
+            <stop class="halo-a" offset=".52" stop-opacity="0"/>
+            <stop class="halo-b" offset=".74" stop-opacity=".8"/>
+            <stop class="halo-a" offset="1" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="aloGlow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="5" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle class="antenna-halo" cx="174" cy="59" r="52" fill="url(#aloHalo)"/>
+        <g transform="translate(224 262) rotate(-4.6)">
+          <g class="face-inner">
+            <g class="eyes" filter="url(#aloGlow)">
+              <g transform="translate(-63 -3)"><g class="eye eye-l"><g class="eye-mood">
+                <rect class="e-open" x="-15" y="-24" width="30" height="48" rx="15" fill="url(#aloEye)"/>
+                <path class="e-sad" d="M-15 -3 L15 -16 L15 12 Q15 24 0 24 Q-15 24 -15 12 Z" fill="url(#aloEye)"/>
+                <path class="e-happy line" d="M-16 7 Q0 -17 16 7"/>
+                <path class="e-line line" d="M-15 3 Q0 8 15 3"/>
+              </g></g></g>
+              <g transform="translate(63 -3)"><g class="eye eye-r"><g class="eye-mood">
+                <rect class="e-open" x="-15" y="-24" width="30" height="48" rx="15" fill="url(#aloEye)"/>
+                <path class="e-sad" d="M15 -3 L-15 -16 L-15 12 Q-15 24 0 24 Q15 24 15 12 Z" fill="url(#aloEye)"/>
+                <path class="e-happy line" d="M-16 7 Q0 -17 16 7"/>
+                <path class="e-line line" d="M-15 3 Q0 8 15 3"/>
+              </g></g></g>
+            </g>
+            <g class="mouth" filter="url(#aloGlow)">
+              <path class="m m-smile" d="M-21 19 L21 19 A21 21 0 0 1 -21 19 Z" fill="url(#aloEye)"/>
+              <path class="m m-grin" d="M-28 13 L28 13 A28 27 0 0 1 -28 13 Z" fill="url(#aloEye)"/>
+              <path class="m m-soft line" d="M-14 26 Q0 37 14 26"/>
+              <ellipse class="m m-o" cx="0" cy="30" rx="8" ry="10" fill="url(#aloEye)"/>
+              <ellipse class="m m-oo" cx="0" cy="31" rx="11" ry="14" fill="url(#aloEye)"/>
+              <path class="m m-frown line" d="M-15 38 Q0 25 15 38"/>
+            </g>
+            <path class="tear" d="M-86 14 Q-80 24 -80 28 A6 6 0 0 1 -92 28 Q-92 24 -86 14 Z"/>
+          </g>
+          <g class="gloss">
+            <path d="M54 -67 Q92 -64 102 -32"/>
+            <circle cx="-96" cy="50" r="3.5"/>
+          </g>
+        </g>
+        <g class="zzz">
+          <text x="348" y="150" font-size="30">z</text>
+          <text x="376" y="116" font-size="38">z</text>
+          <text x="408" y="76" font-size="48">Z</text>
+        </g>
+      </svg>
+    </div>
+    <!-- his (empty) wallet, shown when money goes out -->
+    <svg class="alo-wallet" viewBox="0 0 160 120" aria-hidden="true">
+      <g class="w-moth"><path d="M80 30 q-14 -16 -22 -4 q8 10 22 4 q14 6 22 -4 q-8 -12 -22 4z" fill="#d9d2c3" stroke="#8b8273" stroke-width="2"/><path d="M80 26v10" stroke="#5c5448" stroke-width="3" stroke-linecap="round"/></g>
+      <path class="w-flap" d="M18 52 L142 52 L134 22 Q132 16 124 16 L36 16 Q28 16 26 22 Z" fill="#7a4a24" stroke="#4a2b12" stroke-width="3"/>
+      <rect x="12" y="48" width="136" height="64" rx="12" fill="#9b5f2f" stroke="#4a2b12" stroke-width="3"/>
+      <path d="M12 64 H148" stroke="#c78a52" stroke-width="2" stroke-dasharray="6 5"/>
+      <rect x="108" y="70" width="40" height="24" rx="7" fill="#7a4a24" stroke="#4a2b12" stroke-width="3"/>
+      <circle cx="122" cy="82" r="4" fill="#ffc65c"/>
+    </svg>
+  </div>
+  <div class="alo-fx"></div>
+</div>
+<div class="alo-bubble" id="aloBubble"></div>
+
+<div class="busy" id="busy" hidden><span class="spinner"></span><span id="busyText">Working…</span></div>
+<div class="drop-overlay" id="dropOverlay" hidden><div><span data-ico="upload"></span><b>Drop to import</b><small>Bank CSV, PDF statements, screenshots and receipts</small></div></div>
+<div class="toast" id="toast" hidden><span id="toastText"></span><button id="toastBtn" hidden></button></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="host.js"></script>
+<script src="sound.js"></script>
+<script src="fireworks.js"></script>
+<script src="alo.js"></script>
+<script src="app.js"></script>
+<script src="flows.js"></script>
+<script src="chat.js"></script>
+<script src="start.js"></script>
+<script src="tnet-footer.js"></script>
+</body>
+</html>

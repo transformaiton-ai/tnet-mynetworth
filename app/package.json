@@ -1,0 +1,11 @@
+{
+  "name": "tnet-mynetworth",
+  "productName": "TNet MyNetWorth",
+  "version": "1.0.0",
+  "description": "Track your net worth, spending and income with ALO: import bank CSVs and statements without duplicates, snap receipts, and ask questions in plain English. A free tool from Transformaiton.net.",
+  "main": "main.js",
+  "private": true,
+  "license": "MIT",
+  "author": "Transformaiton (https://www.transformaiton.net)",
+  "homepage": "https://www.transformaiton.net/tools/tnet-mynetworth"
+}

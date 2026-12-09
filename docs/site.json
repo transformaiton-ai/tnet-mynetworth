@@ -1,0 +1,45 @@
+{
+  "forWho": "For anyone who wants to know where their money goes",
+  "tagline": "Everything you own, minus everything you owe. ALO keeps the score.",
+  "summary": "Your net worth, spending and income in one place. Claude reads your bank files, statements and receipts and sorts every purchase, and ALO cheers when money comes in.",
+  "imageAlt": "TNet MyNetWorth: a $390,340 net worth with its chart, this month's spending and earnings, and ALO the robot",
+  "platforms": "Windows · macOS · Linux",
+  "features": [
+    { "title": "Your real net worth", "text": "Add everything you own and owe: bank accounts, cash, cards, loans, your mortgage, your home and car, gold, jewelry, stocks and crypto with live prices. The big number is what you're worth today, with a chart of how it grew." },
+    { "title": "Where your money goes", "text": "Spending this month, last month and this year, by category (food, rent, fun, video games…) and by store. Income too, and how much you saved." },
+    { "title": "Import without duplicates", "text": "Drop your bank's CSV file on the window, or paste the rows. ALO adds only what you don't have yet, so you can import the same file every week and nothing is counted twice." },
+    { "title": "Statements, screenshots and receipts", "text": "Drop in a PDF statement or a screenshot of your banking app, and Claude reads it, finds the account and sorts each purchase. Snap a receipt and it lands on the card you paid with." },
+    { "title": "Just tell ALO", "text": "Type \"I bought a tennis ball for $5.50 on my card ending 9902\" or \"How much did I spend on food last month?\" and ALO logs it or answers, with a chart." },
+    { "title": "A party every $10,000", "text": "Every new $10,000 high sets off fireworks, a cha-ching and a notification. ALO dances when money comes in and shows his empty wallet when it goes out." },
+    { "title": "Bank connection (optional)", "text": "Connect your bank through Plaid with your own free Plaid keys, and new transactions arrive on their own." },
+    { "title": "Undo anything", "text": "Every change can be undone with Ctrl+Z, every import can be removed, and a backup is saved every day." },
+    { "title": "One click to update", "text": "UPDATE TO LATEST at the bottom of the app lights up when a new version is out. One click installs it and keeps your data." }
+  ],
+  "use": [
+    "Click Try with sample data to see how it looks, or go straight to Add an account.",
+    "Add what you own and owe: banks, cards, your home, car, gold, crypto… each with its balance or value.",
+    "Download the CSV file from your bank's website and drop it on the window. Do it every week or month: only new transactions are added.",
+    "Got a PDF statement, a screenshot or a receipt? Drop it in, or click Snap receipt. Claude reads it.",
+    "Press / (or Ask ALO) and type what you bought, or ask anything about your money.",
+    "Reports shows spending by category, store and month. Settings has the party amount, sounds and backups."
+  ],
+  "privacy": [
+    "Your money data stays on your computer, in one file in the app's data folder. Nothing goes to Transformaiton.",
+    "Claude reads only what you give it (a file, a receipt, a question), through your own Claude Code or API key.",
+    "Plaid and live prices are used only if you turn them on. Price lookups send only the symbols you hold, like BTC.",
+    "No analytics, no tracking, no accounts.",
+    "Open source (MIT): read every line on GitHub."
+  ],
+  "requirements": [
+    "Windows 10 or 11 (tested); macOS 12+ and Linux (not tested yet)",
+    "For the AI features: Claude Code signed in with your Claude plan, or an Anthropic API key",
+    "About 360 MB of disk space for the first TNet tool, shared by every TNet tool after that"
+  ],
+  "faq": [
+    { "q": "Does it work without AI?", "a": "Yes. Accounts, bank CSV imports, categories for well-known stores, reports and simple entries like \"spent $12 at Chipotle with card 9902\" all work without it. Reading PDFs, screenshots and receipts, sorting unknown stores and answering questions need Claude." },
+    { "q": "Does it need my bank password?", "a": "Never. You download a CSV file from your bank's website yourself. If you want transactions to arrive on their own, you can connect through Plaid with your own Plaid keys." },
+    { "q": "What if I import the same file twice?", "a": "Nothing is counted twice. ALO matches every row with what you already have, including expenses you typed in by hand, and skips them." },
+    { "q": "Where is my data, and how do I back it up?", "a": "In one file in the app's data folder (Settings › Your data › Open the data folder). A backup is saved every day and kept for 30 days, and you can download one any time." },
+    { "q": "How do I update it?", "a": "Click UPDATE TO LATEST at the bottom of the app. It installs the newest version from GitHub and keeps your data. Running the setup line again does the same." }
+  ]
+}
